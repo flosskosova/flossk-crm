@@ -49,9 +49,27 @@ trap cleanup SIGINT SIGTERM
 # ── 1. Docker dev containers ──────────────────────────────────────────────────
 ensure_docker_running
 
+open_prometheus_browser() {
+    local url="http://localhost:9090"
+
+    case "$(uname -s)" in
+        Darwin)
+            open "$url"
+            ;;
+        *)
+            # Best effort for non-macOS environments.
+            if command -v xdg-open >/dev/null 2>&1; then
+                xdg-open "$url" >/dev/null 2>&1 || true
+            fi
+            ;;
+    esac
+}
+
 echo "Starting Docker containers..."
-docker-compose -f "$BASE_DIR/docker-compose.dev.yml" up 
+docker-compose -f "$BASE_DIR/docker-compose.dev.yml" up -d
 echo "Docker containers started."
+echo "Opening Prometheus in browser..."
+open_prometheus_browser
 echo ""
 
 echo ""
