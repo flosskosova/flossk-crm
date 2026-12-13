@@ -1,0 +1,36 @@
+<form class="panel loginbox" (ngSubmit)="submit()">
+  <div class="rule"></div>
+  <h1>Log in</h1>
+  <p class="small muted">One account for root, the wiki and the hub.</p>
+  <label class="f" for="em">
+    Email
+    <input
+      #emailField
+      id="em"
+      name="email"
+      type="email"
+      autocomplete="username"
+      [placeholder]="demo.email"
+      [(ngModel)]="email"
+    />
+  </label>
+  <label class="f" for="pw">
+    Password
+    <input
+      id="pw"
+      name="password"
+      type="password"
+      autocomplete="off"
+      [placeholder]="demo.password"
+      [(ngModel)]="password"
+    />
+  </label>
+  <p class="err" role="alert">{{ error() }}</p>
+  <button class="btn" type="submit" style="justify-content: center; padding: 9px">Log in</button>
+  <p class="hint">
+    <b>This is a demo.</b> Only the demo account works: {{ demo.email }} with password
+    {{ demo.password }}. Don’t type a real password here.
+    <button class="lk" type="button" (click)="fill()">Fill it in for me</button>
+  </p>
+  <p class="small muted">New here? <a>Join as a Community member</a></p>
+</form>

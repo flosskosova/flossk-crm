@@ -1,0 +1,212 @@
+<div class="phead">
+  <div>
+    <div class="rule"></div>
+    <h1>Clock-in log</h1>
+    <p class="muted">
+      Every row is an RFID tap at the Hackerspace door. Admins and granted members only.
+    </p>
+  </div>
+  <div class="openbox">
+    <p class="ob1">
+      <span class="dot on"></span>
+      Prishtina Hackerspace is open
+    </p>
+    <p class="ob2">1 person inside · Arta K. · since 09:28</p>
+  </div>
+</div>
+<div class="grid trio">
+  <div class="grid">
+    <div class="panel">
+      <div class="ph">
+        <span> Inside now </span>
+        <span class="tag ok"> 1 </span>
+      </div>
+      <div class="list">
+        <div class="row">
+          <span class="row start">
+            <span class="av" style="--s: 26px" aria-hidden="true"> AK </span>
+            <b class="small"> Arta K. </b>
+          </span>
+          <span class="small muted num"> since 09:28 </span>
+        </div>
+      </div>
+    </div>
+    <form class="panel" (submit)="$event.preventDefault()">
+      <div class="ph">
+        <span> Simulate a door tap </span>
+      </div>
+      <label class="f" for="tw">
+        Whose card
+        <select id="tw">
+          <option value="valmir">Valmir Mustafa</option>
+          <option value="arta">Arta K. (inside)</option>
+          <option value="endrit">Endrit S.</option>
+          <option value="drita">Drita M.</option>
+          <option value="blerim">Blerim H.</option>
+          <option value="lirie">Lirie B.</option>
+          <option value="genc">Genc T.</option>
+          <option value="mira">Mira D.</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Tap RFID card</button>
+      <p class="small muted">A tap clocks the member in, or out if they’re inside.</p>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="ph">
+      <span> Log </span>
+      <button class="btn line sm">Export</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <tbody>
+          <tr>
+            <th>Date</th>
+            <th>Member</th>
+            <th>In</th>
+            <th>Out</th>
+            <th class="r">Hours</th>
+          </tr>
+          <tr>
+            <td class="num">13 Dec</td>
+            <td>
+              <a routerLink="/members">Arta K.</a>
+            </td>
+            <td class="num">09:28</td>
+            <td>
+              <span class="tag ok"> Inside </span>
+            </td>
+            <td class="r">–</td>
+          </tr>
+          <tr>
+            <td class="num">12 Dec</td>
+            <td>
+              <a routerLink="/members">Blerim H.</a>
+            </td>
+            <td class="num">16:05</td>
+            <td class="num">21:30</td>
+            <td class="r num">5.4</td>
+          </tr>
+          <tr>
+            <td class="num">12 Dec</td>
+            <td>
+              <a routerLink="/members">Arta K.</a>
+            </td>
+            <td class="num">18:00</td>
+            <td class="num">22:10</td>
+            <td class="r num">4.2</td>
+          </tr>
+          <tr>
+            <td class="num">12 Dec</td>
+            <td>
+              <a routerLink="/members">Valmir Mustafa</a>
+            </td>
+            <td class="num">18:20</td>
+            <td class="num">21:00</td>
+            <td class="r num">2.7</td>
+          </tr>
+          <tr>
+            <td class="num">11 Dec</td>
+            <td>
+              <a routerLink="/members">Drita M.</a>
+            </td>
+            <td class="num">17:15</td>
+            <td class="num">
+              <button class="btn line sm">No tap out · fix</button>
+            </td>
+            <td class="r num">–</td>
+          </tr>
+          <tr>
+            <td class="num">10 Dec</td>
+            <td>
+              <a routerLink="/members">Endrit S.</a>
+            </td>
+            <td class="num">10:20</td>
+            <td class="num">14:45</td>
+            <td class="r num">4.4</td>
+          </tr>
+          <tr>
+            <td class="num">9 Dec</td>
+            <td>
+              <a routerLink="/members">Blerim H.</a>
+            </td>
+            <td class="num">15:00</td>
+            <td class="num">19:30</td>
+            <td class="r num">4.5</td>
+          </tr>
+          <tr>
+            <td class="num">8 Dec</td>
+            <td>
+              <a routerLink="/members">Valmir Mustafa</a>
+            </td>
+            <td class="num">17:40</td>
+            <td class="num">20:15</td>
+            <td class="r num">2.6</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">
+      A missed tap out is fixed by hand, and the fix goes into the audit log.
+    </p>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <div class="ph">
+        <span> Hours, last 7 days </span>
+      </div>
+      <div class="bars">
+        <span> Blerim H. </span>
+        <span class="track">
+          <span class="fill" style="display: block; width: 100%"></span>
+        </span>
+        <span class="num"> 9.9 h </span>
+        <span> Valmir Mustafa </span>
+        <span class="track">
+          <span class="fill" style="display: block; width: 52.941176470588225%"></span>
+        </span>
+        <span class="num"> 5.3 h </span>
+        <span> Endrit S. </span>
+        <span class="track">
+          <span class="fill" style="display: block; width: 44.53781512605042%"></span>
+        </span>
+        <span class="num"> 4.4 h </span>
+        <span> Arta K. </span>
+        <span class="track">
+          <span class="fill" style="display: block; width: 42.016806722689076%"></span>
+        </span>
+        <span class="num"> 4.2 h </span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">
+        <span> What the public sees </span>
+      </div>
+      <label class="check" for="pc1">
+        <input id="pc1" type="checkbox" checked disabled />
+        Open or closed, and how many are inside
+      </label>
+      <label class="check" for="pc2">
+        <input id="pc2" type="checkbox" checked />
+        Names of members who opted in
+      </label>
+      <p class="small muted">Opted in now: Arta K., Drita M., Blerim H..</p>
+    </div>
+    <div class="panel">
+      <div class="ph">
+        <span> Who can open this app </span>
+        <a routerLink="/admin"> Manage </a>
+      </div>
+      <div class="list small">
+        <div class="row">
+          <span> Admins </span>
+          <span class="muted"> Always </span>
+        </div>
+        <div class="row">
+          <span> Blerim H. </span>
+          <span class="muted"> Granted </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
