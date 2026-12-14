@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Wiki } from './wiki';
 
 @NgModule({
   declarations: [Wiki],
-  imports: [CommonModule, WikiRoutingModule],
+  imports: [UiModule, CommonModule, WikiRoutingModule],
 })
 export class WikiModule {}

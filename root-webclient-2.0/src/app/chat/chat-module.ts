@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Chat } from './chat';
 
 @NgModule({
   declarations: [Chat],
-  imports: [CommonModule, ChatRoutingModule],
+  imports: [UiModule, CommonModule, ChatRoutingModule],
 })
 export class ChatModule {}

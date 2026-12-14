@@ -1,38 +1,33 @@
 <div class="ext">
   <div class="extbar">
-    <span> wiki.flossk.org (mock) · signed in through root as Valmir Mustafa </span>
-    <button class="btn brand sm">Edit this page</button>
+    <span>wiki.flossk.org (mock) · signed in through root as Valmir Mustafa</span>
+    <button ui-button variant="brand" size="sm" type="button" uiToast="Edits stay in this demo.">Edit this page</button>
   </div>
   <div class="wiki">
-    <aside>
-      <b> Pages </b>
-      <button class="on">Main Page</button>
-      <button>Prishtina Hackerspace</button>
-      <button>Root.flossk.org</button>
-      <button>SFK 2027</button>
-      <button>Kompjutera për Krejt</button>
-      <button>OpenStreetMap Kosovo</button>
-      <b style="margin-top: 10px"> Recent changes </b>
-      <span class="small muted"> Prishtina Hackerspace · Drita M. </span>
-      <span class="small muted"> Root.flossk.org · Blerim H. </span>
-      <span class="small muted"> SFK 2027 · Lirie B. </span>
-      <span class="small muted"> Kompjutera për Krejt · Drita M. </span>
-      <b style="margin-top: 10px"> User pages </b>
-      <button>User:Valmir Mustafa</button>
-      <button>User:Arta K.</button>
-      <button>User:Endrit S.</button>
-      <button>User:Drita M.</button>
-      <button>User:Blerim H.</button>
-    </aside>
+    <ui-sidebar variant="light">
+      <b>Pages</b>
+      @for (item of pages; track item) {
+        <button ui-sidebar-item [active]="page() === item" (click)="page.set(item)">{{ item }}</button>
+      }
+      <b style="margin-top: 10px">Recent changes</b>
+      <span class="small muted">Prishtina Hackerspace · Drita M.</span>
+      <span class="small muted">Root.flossk.org · Blerim H.</span>
+      <span class="small muted">SFK 2027 · Lirie B.</span>
+      <span class="small muted">Kompjutera për Krejt · Drita M.</span>
+      <b style="margin-top: 10px">User pages</b>
+      @for (user of users; track user) {
+        <button ui-sidebar-item [active]="page() === 'User:' + user" (click)="page.set('User:' + user)">
+          User:{{ user }}
+        </button>
+      }
+    </ui-sidebar>
     <main>
-      <h1>Main Page</h1>
+      <h1>{{ page() }}</h1>
       <p>
         Welcome to the FLOSSK wiki. Projects, how-tos, the Prishtina Hackerspace and member
         information live here.
       </p>
-      <p class="small muted" style="font-family: var(--font)">
-        Last edited by Arta K., 9 days ago.
-      </p>
+      <p class="small muted" style="font-family: var(--font)">Last edited by Arta K., 9 days ago.</p>
     </main>
   </div>
 </div>

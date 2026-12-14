@@ -1,9 +1,9 @@
-import { Service, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 // Mock sign-in: the public demo account from root.flossk.org demo 2.0.html, which the login page shows.
 export const DEMO_ACCOUNT = { email: 'valmir.mustafa@flossk.org', password: '12345678' } as const;
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Auth {
   private readonly session = signal(false);
   readonly loggedIn = this.session.asReadonly();

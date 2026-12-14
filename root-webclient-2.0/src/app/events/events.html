@@ -1,21 +1,13 @@
-<div class="phead">
-  <div>
-    <div class="rule"></div>
-    <h1>Events</h1>
-    <p class="muted">Public events also show on the front page.</p>
-  </div>
-  <button class="btn">Add event</button>
-</div>
-<div class="grid evgrid">
-  <div class="panel">
-    <div class="ph">
-      <span> December 2026 </span>
-      <span class="row" style="gap: 6px">
-        <button class="btn line sm" aria-label="Previous month">←</button>
-        <button class="btn line sm">Today</button>
-        <button class="btn line sm" aria-label="Next month">→</button>
-      </span>
-    </div>
+<ui-page-header title="Events" subtitle="Public events also show on the front page.">
+  <button actions ui-button type="button" (click)="modals.open('add-event')">Add event</button>
+</ui-page-header>
+<ui-layout variant="evgrid">
+  <ui-panel title="December 2026">
+    <span panel-action class="row" style="gap: 6px">
+      <button ui-button variant="line" size="sm" type="button" aria-label="Previous month">←</button>
+      <button ui-button variant="line" size="sm" type="button">Today</button>
+      <button ui-button variant="line" size="sm" type="button" aria-label="Next month">→</button>
+    </span>
     <div class="cal">
       <div class="dow">Mon</div>
       <div class="dow">Tue</div>
@@ -128,13 +120,10 @@
       <div class="out"></div>
     </div>
     <p class="small muted">Blue entries are public. Others are for members.</p>
-  </div>
+  </ui-panel>
   <div class="grid">
-    <div class="panel">
-      <div class="ph">
-        <span> Next up </span>
-      </div>
-      <div class="list">
+    <ui-panel title="Next up">
+      <div ui-list>
         <div class="row wrapx">
           <span class="stack">
             <b class="small"> Wednesday meeting </b>
@@ -144,13 +133,13 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
               Public
             </button>
-            <button class="btn line sm">I’m coming</button>
+            <button ui-button variant="line" size="sm" type="button" uiToast="You’re marked as coming." uiToastTone="ok">I’m coming</button>
           </span>
         </div>
         <div class="row wrapx">
@@ -162,13 +151,13 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
               Public
             </button>
-            <button class="btn line sm">I’m coming</button>
+            <button ui-button variant="line" size="sm" type="button" uiToast="You’re marked as coming." uiToastTone="ok">I’m coming</button>
           </span>
         </div>
         <div class="row wrapx">
@@ -178,13 +167,13 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
               Public
             </button>
-            <button class="btn line sm">I’m coming</button>
+            <button ui-button variant="line" size="sm" type="button" uiToast="You’re marked as coming." uiToastTone="ok">I’m coming</button>
           </span>
         </div>
         <div class="row wrapx">
@@ -200,7 +189,7 @@
             >
               Members
             </button>
-            <button class="btn line sm">I’m coming</button>
+            <button ui-button variant="line" size="sm" type="button" uiToast="You’re marked as coming." uiToastTone="ok">I’m coming</button>
           </span>
         </div>
         <div class="row wrapx">
@@ -212,13 +201,13 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
               Public
             </button>
-            <button class="btn line sm">I’m coming</button>
+            <button ui-button variant="line" size="sm" type="button" uiToast="You’re marked as coming." uiToastTone="ok">I’m coming</button>
           </span>
         </div>
         <div class="row wrapx">
@@ -228,22 +217,19 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
               Public
             </button>
-            <button class="btn line sm">I’m coming</button>
+            <button ui-button variant="line" size="sm" type="button" uiToast="You’re marked as coming." uiToastTone="ok">I’m coming</button>
           </span>
         </div>
       </div>
-    </div>
-    <div class="panel">
-      <div class="ph">
-        <span> Later, dates to be announced </span>
-      </div>
-      <div class="list">
+    </ui-panel>
+    <ui-panel title="Later, dates to be announced">
+      <div ui-list>
         <div class="row wrapx">
           <span class="stack">
             <b class="small"> Cyber Security Challenge Kosova </b>
@@ -251,7 +237,7 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
@@ -266,7 +252,7 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
@@ -281,16 +267,29 @@
           </span>
           <span class="row" style="gap: 6px">
             <button
-              class="tag info"
+              class="tag info" type="button"
               style="border: 0; cursor: pointer"
               title="Switch between public and members only"
             >
               Public
             </button>
-            <a class="btn sm" routerLink="/volunteers"> Volunteer </a>
+            <a ui-button size="sm" routerLink="/volunteers"> Volunteer </a>
           </span>
         </div>
       </div>
-    </div>
+    </ui-panel>
   </div>
-</div>
+</ui-layout>
+
+<ui-modal id="add-event" title="Add event">
+  <ui-field label="Name">
+    <input type="text" [value]="name()" (input)="name.set($any($event.target).value)" />
+  </ui-field>
+  <ui-field label="When">
+    <input type="text" placeholder="16 December" [value]="when()" (input)="when.set($any($event.target).value)" />
+  </ui-field>
+  <div class="row start">
+    <button ui-button type="button" (click)="save()">Save</button>
+    <button ui-button variant="line" type="button" (click)="modals.close()">Cancel</button>
+  </div>
+</ui-modal>

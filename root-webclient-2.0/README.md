@@ -54,6 +54,23 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## UI components
+
+Theme colors live in [`src/styles/tokens.css`](src/styles/tokens.css). Components are declared by
+[`UiModule`](src/app/ui/ui-module.ts) and keep the global classes in [`src/styles.css`](src/styles.css).
+
+| Area | Selectors |
+|---|---|
+| Actions | `button[ui-button]`, `a[ui-button]`, `button[ui-icon-button]`, `[uiToast]` |
+| Primitives | `ui-icon`, `ui-tag`, `ui-tier`, `ui-avatar`, `ui-avatar-group`, `ui-status-dot`, `ui-progress`, `ui-checkbox`, `ui-field`, `ui-callout`, `ui-rule`, `ui-eyebrow` |
+| Controls | `[ui-chip-group]` / `button[ui-chip]`, `[ui-segmented]` / `button[ui-segment]`, `[ui-tabs]` / `button[ui-tab]`, `[ui-table]`, `[ui-list]` |
+| Composites | `ui-page-header`, `ui-panel`, `ui-layout`, `a[ui-app-tile]`, `a[ui-member-card]`, `ui-stat`, `p[ui-feed-item]` |
+| Shell | `ui-announcement-bar`, `ui-navbar`, `ui-breadcrumb`, `ui-search-button`, `ui-status-pill`, `ui-popover`, `ui-app-launcher`, `ui-notifications-menu`, `ui-account-menu`, `ui-sidebar` |
+| Overlays | `ui-modal`, `ui-command-palette`, `ui-drawer`, `ui-toast-outlet` |
+
+Button variants are `primary`, `line`, `brand`, `quiet`, `link`, `ok`, `warn`, `bad`, and `info`,
+with `sm` / `lg` sizes. Theme preference is stored in `localStorage` under `flossk-theme`.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

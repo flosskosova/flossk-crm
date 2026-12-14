@@ -1,137 +1,61 @@
-<div class="phead">
-  <div>
-    <div class="rule"></div>
-    <h1>Wednesday Pub</h1>
-    <p class="muted">One or two members get the Hackerspace ready for the Wednesday meeting.</p>
+<ui-page-header title="Wednesday Pub" subtitle="One or two members get the Hackerspace ready for the Wednesday meeting.">
+  <div actions ui-chip-group [value]="day()" (valueChange)="day.set($event)">
+    <button ui-chip value="16">16 Dec · 1 open</button>
+    <button ui-chip value="23">23 Dec</button>
+    <button ui-chip value="30">30 Dec · 1 open</button>
+    <button ui-chip value="6">6 Jan · 2 open</button>
   </div>
-  <div class="chips">
-    <button class="chip on">16 Dec · 1 open</button>
-    <button class="chip">23 Dec</button>
-    <button class="chip">30 Dec · 1 open</button>
-    <button class="chip">6 Jan · 2 open</button>
-  </div>
-</div>
-<div class="grid g3">
+</ui-page-header>
+<ui-layout variant="g3">
   <div class="grid">
-    <div class="panel">
-      <div class="ph">
-        <span> Crew for Wednesday 16 December </span>
-        <span class="tag"> 1 of 2 </span>
-      </div>
-      <div class="list">
+    <ui-panel [title]="crewTitle()">
+      <ui-tag panel-action>1 of 2</ui-tag>
+      <div ui-list>
         <div class="row">
           <span class="row start">
-            <span class="av" style="--s: 26px" aria-hidden="true"> DM </span>
-            <b class="small"> Drita M. </b>
+            <ui-avatar initials="DM" [size]="26" />
+            <b class="small">Drita M.</b>
           </span>
-          <span class="tag line"> On crew </span>
+          <ui-tag tone="line">On crew</ui-tag>
         </div>
         <div class="row">
-          <span class="small muted"> Open slot </span>
-          <button class="btn sm">Take this shift</button>
+          <span class="small muted">Open slot</span>
+          <button ui-button size="sm" type="button" uiToast="Shift taken in this demo." uiToastTone="ok">Take this shift</button>
         </div>
       </div>
-    </div>
-    <div class="panel">
-      <div class="ph">
-        <span> Shopping list </span>
+    </ui-panel>
+    <ui-panel title="Shopping list">
+      <div ui-list>
+        <div class="row"><span class="small">Beer</span><ui-tag tone="warn">Low, top up</ui-tag></div>
+        <div class="row"><span class="small">Juice</span><ui-tag tone="warn">Low, top up</ui-tag></div>
+        <div class="row"><span class="small">Snacks</span><ui-tag tone="bad">Out, buy a full stock</ui-tag></div>
       </div>
-      <div class="list">
-        <div class="row">
-          <span class="small"> Beer </span>
-          <span class="tag warn"> Low, top up </span>
-        </div>
-        <div class="row">
-          <span class="small"> Juice </span>
-          <span class="tag warn"> Low, top up </span>
-        </div>
-        <div class="row">
-          <span class="small"> Snacks </span>
-          <span class="tag bad"> Out, buy a full stock </span>
-        </div>
-      </div>
-      <button class="btn line" style="align-self: flex-start" disabled>
-        Add receipt for Finance
-      </button>
+      <button ui-button variant="line" type="button" style="align-self: flex-start" disabled>Add receipt for Finance</button>
       <p class="small muted">The crew adds the receipt.</p>
-    </div>
+    </ui-panel>
   </div>
-  <div class="panel">
-    <div class="ph">
-      <span> Before the meeting </span>
-    </div>
-    <label class="check" for="ck0">
-      <input id="ck0" type="checkbox" checked disabled />
-      Bar and tables cleaned
-    </label>
-    <label class="check" for="ck1">
-      <input id="ck1" type="checkbox" checked disabled />
-      Glasses washed
-    </label>
-    <label class="check" for="ck2">
-      <input id="ck2" type="checkbox" disabled />
-      Fridge restocked
-    </label>
-    <label class="check" for="ck3">
-      <input id="ck3" type="checkbox" disabled />
-      Trash taken out
-    </label>
-    <label class="check" for="ck4">
-      <input id="ck4" type="checkbox" disabled />
-      Chairs set up
-    </label>
-    <label class="check" for="ck5">
-      <input id="ck5" type="checkbox" disabled />
-      Music and lights ready
-    </label>
+  <ui-panel title="Before the meeting">
+    <ui-checkbox [checked]="true" [disabled]="true">Bar and tables cleaned</ui-checkbox>
+    <ui-checkbox [checked]="true" [disabled]="true">Glasses washed</ui-checkbox>
+    <ui-checkbox [disabled]="true">Fridge restocked</ui-checkbox>
+    <ui-checkbox [disabled]="true">Trash taken out</ui-checkbox>
+    <ui-checkbox [disabled]="true">Chairs set up</ui-checkbox>
+    <ui-checkbox [disabled]="true">Music and lights ready</ui-checkbox>
     <p class="small muted">Take a crew slot to tick the list.</p>
-  </div>
-  <div class="panel">
-    <div class="ph">
-      <span> Stock </span>
-    </div>
-    <div class="list">
-      <div class="row">
-        <span class="small"> Water </span>
-        <span class="seg" role="group" aria-label="Water level">
-          <button class="on">Enough</button>
-          <button>Low</button>
-          <button>Out</button>
-        </span>
-      </div>
-      <div class="row">
-        <span class="small"> Beer </span>
-        <span class="seg" role="group" aria-label="Beer level">
-          <button>Enough</button>
-          <button class="on">Low</button>
-          <button>Out</button>
-        </span>
-      </div>
-      <div class="row">
-        <span class="small"> Juice </span>
-        <span class="seg" role="group" aria-label="Juice level">
-          <button>Enough</button>
-          <button class="on">Low</button>
-          <button>Out</button>
-        </span>
-      </div>
-      <div class="row">
-        <span class="small"> Soft drinks </span>
-        <span class="seg" role="group" aria-label="Soft drinks level">
-          <button class="on">Enough</button>
-          <button>Low</button>
-          <button>Out</button>
-        </span>
-      </div>
-      <div class="row">
-        <span class="small"> Snacks </span>
-        <span class="seg" role="group" aria-label="Snacks level">
-          <button>Enough</button>
-          <button>Low</button>
-          <button class="on">Out</button>
-        </span>
-      </div>
+  </ui-panel>
+  <ui-panel title="Stock">
+    <div ui-list>
+      @for (item of [{id:'water', label:'Water'}, {id:'beer', label:'Beer'}, {id:'juice', label:'Juice'}, {id:'soft', label:'Soft drinks'}, {id:'snacks', label:'Snacks'}]; track item.id) {
+        <div class="row">
+          <span class="small">{{ item.label }}</span>
+          <span ui-segmented [value]="stock()[item.id]" (valueChange)="setStock(item.id, $event)" [attr.aria-label]="item.label + ' level'">
+            <button ui-segment value="enough">Enough</button>
+            <button ui-segment value="low">Low</button>
+            <button ui-segment value="out">Out</button>
+          </span>
+        </div>
+      }
     </div>
     <p class="small muted">Anything Low or Out lands on the shopping list.</p>
-  </div>
-</div>
+  </ui-panel>
+</ui-layout>

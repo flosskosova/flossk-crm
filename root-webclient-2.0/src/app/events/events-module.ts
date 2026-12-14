@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Events } from './events';
 
 @NgModule({
   declarations: [Events],
-  imports: [CommonModule, EventsRoutingModule],
+  imports: [UiModule, CommonModule, EventsRoutingModule],
 })
 export class EventsModule {}

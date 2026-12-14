@@ -1,36 +1,26 @@
-<div class="phead">
-  <div>
-    <div class="rule"></div>
-    <h1>Clock-in log</h1>
-    <p class="muted">
-      Every row is an RFID tap at the Hackerspace door. Admins and granted members only.
-    </p>
-  </div>
-  <div class="openbox">
-    <p class="ob1">
-      <span class="dot on"></span>
-      Prishtina Hackerspace is open
-    </p>
+<ui-page-header
+  title="Clock-in log"
+  subtitle="Every row is an RFID tap at the Hackerspace door. Admins and granted members only."
+>
+  <div actions class="openbox">
+    <p class="ob1"><ui-status-dot [on]="true" /> Prishtina Hackerspace is open</p>
     <p class="ob2">1 person inside · Arta K. · since 09:28</p>
   </div>
-</div>
-<div class="grid trio">
+</ui-page-header>
+<ui-layout variant="trio">
   <div class="grid">
-    <div class="panel">
-      <div class="ph">
-        <span> Inside now </span>
-        <span class="tag ok"> 1 </span>
-      </div>
-      <div class="list">
+    <ui-panel title="Inside now">
+      <ui-tag panel-action tone="ok">1</ui-tag>
+      <div ui-list>
         <div class="row">
           <span class="row start">
-            <span class="av" style="--s: 26px" aria-hidden="true"> AK </span>
+            <ui-avatar initials="AK" [size]="26" />
             <b class="small"> Arta K. </b>
           </span>
           <span class="small muted num"> since 09:28 </span>
         </div>
       </div>
-    </div>
+    </ui-panel>
     <form class="panel" (submit)="$event.preventDefault()">
       <div class="ph">
         <span> Simulate a door tap </span>
@@ -48,16 +38,13 @@
           <option value="mira">Mira D.</option>
         </select>
       </label>
-      <button class="btn" type="submit">Tap RFID card</button>
+      <button ui-button type="submit">Tap RFID card</button>
       <p class="small muted">A tap clocks the member in, or out if they’re inside.</p>
     </form>
   </div>
-  <div class="panel">
-    <div class="ph">
-      <span> Log </span>
-      <button class="btn line sm">Export</button>
-    </div>
-    <div class="tablewrap">
+  <ui-panel title="Log">
+    <button panel-action ui-button variant="line" size="sm" type="button">Export</button>
+    <div ui-table>
       <table>
         <tbody>
           <tr>
@@ -74,7 +61,7 @@
             </td>
             <td class="num">09:28</td>
             <td>
-              <span class="tag ok"> Inside </span>
+              <ui-tag tone="ok">Inside</ui-tag>
             </td>
             <td class="r">–</td>
           </tr>
@@ -112,7 +99,7 @@
             </td>
             <td class="num">17:15</td>
             <td class="num">
-              <button class="btn line sm">No tap out · fix</button>
+              <button ui-button variant="line" size="sm" type="button">No tap out · fix</button>
             </td>
             <td class="r num">–</td>
           </tr>
@@ -149,55 +136,32 @@
     <p class="small muted">
       A missed tap out is fixed by hand, and the fix goes into the audit log.
     </p>
-  </div>
+  </ui-panel>
   <div class="grid">
-    <div class="panel">
-      <div class="ph">
-        <span> Hours, last 7 days </span>
-      </div>
+    <ui-panel title="Hours, last 7 days">
       <div class="bars">
         <span> Blerim H. </span>
-        <span class="track">
-          <span class="fill" style="display: block; width: 100%"></span>
-        </span>
+        <ui-progress [value]="100" tone="ink" />
         <span class="num"> 9.9 h </span>
         <span> Valmir Mustafa </span>
-        <span class="track">
-          <span class="fill" style="display: block; width: 52.941176470588225%"></span>
-        </span>
+        <ui-progress [value]="52.941176470588225" tone="ink" />
         <span class="num"> 5.3 h </span>
         <span> Endrit S. </span>
-        <span class="track">
-          <span class="fill" style="display: block; width: 44.53781512605042%"></span>
-        </span>
+        <ui-progress [value]="44.53781512605042" tone="ink" />
         <span class="num"> 4.4 h </span>
         <span> Arta K. </span>
-        <span class="track">
-          <span class="fill" style="display: block; width: 42.016806722689076%"></span>
-        </span>
+        <ui-progress [value]="42.016806722689076" tone="ink" />
         <span class="num"> 4.2 h </span>
       </div>
-    </div>
-    <div class="panel">
-      <div class="ph">
-        <span> What the public sees </span>
-      </div>
-      <label class="check" for="pc1">
-        <input id="pc1" type="checkbox" checked disabled />
-        Open or closed, and how many are inside
-      </label>
-      <label class="check" for="pc2">
-        <input id="pc2" type="checkbox" checked />
-        Names of members who opted in
-      </label>
+    </ui-panel>
+    <ui-panel title="What the public sees">
+      <ui-checkbox [checked]="true" [disabled]="true">Open or closed, and how many are inside</ui-checkbox>
+      <ui-checkbox [checked]="true">Names of members who opted in</ui-checkbox>
       <p class="small muted">Opted in now: Arta K., Drita M., Blerim H..</p>
-    </div>
-    <div class="panel">
-      <div class="ph">
-        <span> Who can open this app </span>
-        <a routerLink="/admin"> Manage </a>
-      </div>
-      <div class="list small">
+    </ui-panel>
+    <ui-panel title="Who can open this app">
+      <a panel-action routerLink="/admin"> Manage </a>
+      <div ui-list class="small">
         <div class="row">
           <span> Admins </span>
           <span class="muted"> Always </span>
@@ -207,6 +171,6 @@
           <span class="muted"> Granted </span>
         </div>
       </div>
-    </div>
+    </ui-panel>
   </div>
-</div>
+</ui-layout>

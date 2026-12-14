@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Pub } from './pub';
 
 @NgModule({
   declarations: [Pub],
-  imports: [CommonModule, PubRoutingModule],
+  imports: [UiModule, CommonModule, PubRoutingModule],
 })
 export class PubModule {}

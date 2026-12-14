@@ -1,139 +1,39 @@
-<div class="phead">
-  <div>
-    <div class="rule"></div>
-    <h1>Members</h1>
-    <p class="muted">One record per person, shared by every app.</p>
+<ui-page-header title="Members" subtitle="One record per person, shared by every app." />
+<div ui-tabs [value]="tab()" (valueChange)="tab.set($event)">
+  <button ui-tab value="directory">Directory</button>
+  <button ui-tab value="requests">Membership requests · 1</button>
+</div>
+@if (tab() === 'directory') {
+  <div class="row wrapx" style="margin-bottom: 14px">
+    <div ui-chip-group [value]="filter()" (valueChange)="filter.set($event)">
+      <button ui-chip value="everyone">Everyone · 8</button>
+      <button ui-chip value="community">Community · 2</button>
+      <button ui-chip value="contributing">Contributing Member · 2</button>
+      <button ui-chip value="full">Full Member · 2</button>
+      <button ui-chip value="board">Board · 2</button>
+    </div>
+    <span>
+      <label class="sr" for="mq">Search members</label>
+      <input id="mq" type="text" placeholder="Search by name or skill" autocomplete="off" />
+    </span>
   </div>
-</div>
-<div class="tabs">
-  <button class="tab on">Directory</button>
-  <button class="tab">Membership requests · 1</button>
-</div>
-<div class="row wrapx" style="margin-bottom: 14px">
-  <div class="chips">
-    <button class="chip on">Everyone · 8</button>
-    <button class="chip">Community · 2</button>
-    <button class="chip">Contributing Member · 2</button>
-    <button class="chip">Full Member · 2</button>
-    <button class="chip">Board · 2</button>
-  </div>
-  <span>
-    <label class="sr" for="mq"> Search members </label>
-    <input id="mq" type="text" placeholder="Search by name or skill" value="" autocomplete="off" />
-  </span>
-</div>
-<div class="grid g3">
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> VM </span>
-    <span class="stack" style="gap: 5px">
-      <b> Valmir Mustafa </b>
-      <span>
-        <span class="tier t3"> Board · Admin </span>
-      </span>
-      <span class="small muted num"> 176 points this year </span>
-      <span class="chips">
-        <span class="tag line"> Events </span>
-        <span class="tag line"> Partnerships </span>
-        <span class="tag line"> Fundraising </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> AK </span>
-    <span class="stack" style="gap: 5px">
-      <b> Arta K. </b>
-      <span>
-        <span class="tier t3"> Board </span>
-      </span>
-      <span class="small muted num"> 133 points this year </span>
-      <span class="chips">
-        <span class="tag line"> OpenStreetMap </span>
-        <span class="tag line"> Electronics </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> ES </span>
-    <span class="stack" style="gap: 5px">
-      <b> Endrit S. </b>
-      <span>
-        <span class="tier t2"> Full Member </span>
-      </span>
-      <span class="small muted num"> 181 points this year </span>
-      <span class="chips">
-        <span class="tag line"> InfoSec </span>
-        <span class="tag line"> CTF </span>
-        <span class="tag line"> Linux </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> DM </span>
-    <span class="stack" style="gap: 5px">
-      <b> Drita M. </b>
-      <span>
-        <span class="tier t2"> Full Member </span>
-      </span>
-      <span class="small muted num"> 143 points this year </span>
-      <span class="chips">
-        <span class="tag line"> Design </span>
-        <span class="tag line"> Workshops </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> BH </span>
-    <span class="stack" style="gap: 5px">
-      <b> Blerim H. </b>
-      <span>
-        <span class="tier t1"> Contributing Member </span>
-      </span>
-      <span class="small muted num"> 312 points this year </span>
-      <span class="chips">
-        <span class="tag line"> .NET </span>
-        <span class="tag line"> Angular </span>
-        <span class="tag line"> PostgreSQL </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> LB </span>
-    <span class="stack" style="gap: 5px">
-      <b> Lirie B. </b>
-      <span>
-        <span class="tier t1"> Contributing Member </span>
-      </span>
-      <span class="small muted num"> 94 points this year </span>
-      <span class="chips">
-        <span class="tag line"> Python </span>
-        <span class="tag line"> Writing </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> GT </span>
-    <span class="stack" style="gap: 5px">
-      <b> Genc T. </b>
-      <span>
-        <span class="tier t0"> Community </span>
-      </span>
-      <span class="small muted num"> 13 points this year </span>
-      <span class="chips">
-        <span class="tag line"> Arduino </span>
-      </span>
-    </span>
-  </a>
-  <a class="panel mcard" routerLink="/members" style="flex-direction: row">
-    <span class="av" style="--s: 44px" aria-hidden="true"> MD </span>
-    <span class="stack" style="gap: 5px">
-      <b> Mira D. </b>
-      <span>
-        <span class="tier t0"> Community </span>
-      </span>
-      <span class="small muted num"> 6 points this year </span>
-      <span class="chips">
-        <span class="tag line"> Photography </span>
-      </span>
-    </span>
-  </a>
-</div>
+  <ui-layout variant="g3">
+    @for (member of members; track member.initials) {
+      @if (filter() === 'everyone' || filter() === member.group) {
+        <a ui-member-card routerLink="/members" [initials]="member.initials" [name]="member.name" [tier]="member.tier" [tierLabel]="member.tierLabel" [points]="member.points">
+          @for (skill of member.skills; track skill) {
+            <ui-tag tone="line">{{ skill }}</ui-tag>
+          }
+        </a>
+      }
+    }
+  </ui-layout>
+} @else {
+  <ui-panel title="Genc T.">
+    <p class="small">Asked to become a Contributing Member · 20 h ago.</p>
+    <div class="row start">
+      <button ui-button size="sm" type="button" uiToast="Request noted in this demo." uiToastTone="ok">Accept</button>
+      <button ui-button variant="line" size="sm" type="button" uiToast="Request left open.">Decline</button>
+    </div>
+  </ui-panel>
+}

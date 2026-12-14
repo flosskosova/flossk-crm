@@ -1,54 +1,50 @@
 <div class="ext">
   <div class="extbar">
-    <span> Finance (mock of the separate finance system) · signed in through root </span>
-    <span> Valmir Mustafa </span>
+    <span>Finance (mock of the separate finance system) · signed in through root</span>
+    <span>Valmir Mustafa</span>
   </div>
   <div style="padding: 20px" class="grid">
     <div class="row wrapx">
       <div>
         <h1>Expenses waiting</h1>
-        <p class="muted small">
-          Up to €50 the Finance Manager signs alone. Above it a Board member signs too, and nobody
-          signs their own expense.
-        </p>
+        <p class="muted small">Up to €50 the Finance Manager signs alone. Above it a Board member signs too, and nobody signs their own expense.</p>
       </div>
-      <span class="tag line"> Floor €50 is a proposal for the Board </span>
+      <ui-tag tone="line">Floor €50 is a proposal for the Board</ui-tag>
     </div>
-    <div class="tablewrap">
+    <div ui-table>
       <table>
         <tbody>
           <tr>
             <th>Expense</th>
             <th>From</th>
-            <th class="r">Amount</th>
+            <th uiAlign="right">Amount</th>
             <th>Status</th>
-            <th class="r">Action</th>
+            <th uiAlign="right">Action</th>
           </tr>
           <tr>
             <td>Projector lamp for the Hackerspace</td>
             <td>Arta K.</td>
             <td class="r num">€86.00</td>
-            <td>
-              <span class="tag warn"> Waiting for a Board signature </span>
-            </td>
-            <td class="r">
-              <button class="btn sm">Sign as Board</button>
-            </td>
+            <td><ui-tag tone="warn">Waiting for a Board signature</ui-tag></td>
+            <td class="r"><button ui-button size="sm" type="button" (click)="modals.open('sign-expense')">Sign as Board</button></td>
           </tr>
           <tr>
             <td>Stickers for Tech &amp; Beer</td>
             <td>Drita M.</td>
             <td class="r num">€32.00</td>
-            <td>
-              <span class="tag ok"> Approved, below the €50 floor </span>
-            </td>
+            <td><ui-tag tone="ok">Approved, below the €50 floor</ui-tag></td>
             <td class="r"></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted">
-      Granted to: Valmir Mustafa, Arta K.. Receipts from the Pub app arrive here on their own.
-    </p>
+    <p class="small muted">Granted to: Valmir Mustafa, Arta K.. Receipts from the Pub app arrive here on their own.</p>
   </div>
 </div>
+<ui-modal id="sign-expense" title="Sign as Board">
+  <p class="small">Projector lamp for the Hackerspace · €86.00 · from Arta K. Nobody signs their own expense.</p>
+  <div class="row start">
+    <button ui-button type="button" (click)="sign()">Sign</button>
+    <button ui-button variant="line" type="button" (click)="modals.close()">Cancel</button>
+  </div>
+</ui-modal>

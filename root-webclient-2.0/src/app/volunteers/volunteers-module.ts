@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Volunteers } from './volunteers';
 
 @NgModule({
   declarations: [Volunteers],
-  imports: [CommonModule, VolunteersRoutingModule],
+  imports: [UiModule, CommonModule, VolunteersRoutingModule],
 })
 export class VolunteersModule {}

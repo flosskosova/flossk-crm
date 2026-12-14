@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Dashboard } from './dashboard';
 
 @NgModule({
   declarations: [Dashboard],
-  imports: [CommonModule, DashboardRoutingModule],
+  imports: [UiModule, CommonModule, DashboardRoutingModule],
 })
 export class DashboardModule {}

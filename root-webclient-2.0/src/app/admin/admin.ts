@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-admin',
   standalone: false,
   templateUrl: './admin.html',
 })
-export class Admin {}
+export class Admin {
+  protected readonly tab = signal('grants');
+}

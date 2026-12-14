@@ -1,35 +1,24 @@
 <div class="ext">
   <div class="extbar">
-    <span> hub.flossk.org (mock) · Mattermost account created by root </span>
-    <span> &#64;valmir.mustafa </span>
+    <span>hub.flossk.org (mock) · Mattermost account created by root</span>
+    <span>&#64;valmir.mustafa</span>
   </div>
   <div class="chat">
-    <aside>
-      <b style="padding: 4px 8px"> FLOSSK </b>
-      <button class="on">
-        <span> ~ town-square </span>
-      </button>
-      <button>
-        <span> ~ pub </span>
-        <span class="un"> 1 </span>
-      </button>
-      <button>
-        <span> ~ root-platform </span>
-        <span class="un"> 1 </span>
-      </button>
-      <button>
-        <span> ~ sfk-2027 </span>
-      </button>
-      <button>
-        <span> ~ board </span>
-      </button>
-      <span class="small" style="padding: 10px 8px; color: #aeb9d6">
-        Channels follow your projects and tier.
-      </span>
-    </aside>
+    <ui-sidebar variant="dark">
+      <b style="padding: 4px 8px">FLOSSK</b>
+      @for (channel of channels; track channel.name) {
+        <button ui-sidebar-item [active]="active() === channel.name" (click)="active.set(channel.name)">
+          <span>~ {{ channel.name }}</span>
+          @if (channel.unread) {
+            <span class="un">{{ channel.unread }}</span>
+          }
+        </button>
+      }
+      <span class="small chat-note">Channels follow your projects and tier.</span>
+    </ui-sidebar>
     <div class="msgs">
       <div class="msg">
-        <span class="av" style="--s: 30px" aria-hidden="true"> ES </span>
+        <ui-avatar initials="ES" [size]="30" />
         <div>
           <b>Endrit S.</b>
           <span class="when">5 h ago</span>
@@ -37,7 +26,7 @@
         </div>
       </div>
       <div class="msg">
-        <span class="av" style="--s: 30px" aria-hidden="true"> AK </span>
+        <ui-avatar initials="AK" [size]="30" />
         <div>
           <b>Arta K.</b>
           <span class="when">2 h ago</span>
@@ -45,15 +34,9 @@
         </div>
       </div>
       <form class="row" style="margin-top: auto" (submit)="$event.preventDefault()">
-        <label class="sr" for="cm"> Message </label>
-        <input
-          id="cm"
-          type="text"
-          placeholder="Write to ~town-square"
-          style="flex: 1"
-          autocomplete="off"
-        />
-        <button class="btn" type="submit">Send</button>
+        <label class="sr" for="cm">Message</label>
+        <input id="cm" type="text" [placeholder]="'Write to ~' + active()" style="flex: 1" autocomplete="off" />
+        <button ui-button type="submit" uiToast="Sent in this demo." uiToastTone="ok">Send</button>
       </form>
     </div>
   </div>

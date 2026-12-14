@@ -1,24 +1,16 @@
-<div class="phead">
-  <div>
-    <div class="rule"></div>
-    <h1>Volunteers · SFK 2027</h1>
-    <p class="muted">
-      Works like the Chaos Computer Club’s angel system. Your root account is your volunteer
-      account.
-    </p>
+<ui-page-header
+  title="Volunteers · SFK 2027"
+  subtitle="Works like the Chaos Computer Club’s angel system. Your root account is your volunteer account."
+>
+  <div actions ui-chip-group [value]="day()" (valueChange)="day.set($event)">
+    <button ui-chip value="1">Day 1</button>
+    <button ui-chip value="2">Day 2</button>
+    <button ui-chip value="3">Day 3</button>
   </div>
-  <div class="chips">
-    <button class="chip on">Day 1</button>
-    <button class="chip">Day 2</button>
-    <button class="chip">Day 3</button>
-  </div>
-</div>
-<div class="grid trio">
-  <div class="panel">
-    <div class="ph">
-      <span> Volunteer types </span>
-    </div>
-    <div class="list">
+</ui-page-header>
+<ui-layout variant="trio">
+  <ui-panel title="Volunteer types">
+    <div ui-list>
       <div class="row">
         <span class="stack">
           <b class="small"> Registration desk </b>
@@ -30,7 +22,7 @@
           <b class="small"> Stage and AV </b>
           <span class="small muted"> Needs a briefing first </span>
         </span>
-        <button class="btn line sm">Attend briefing</button>
+        <button ui-button variant="line" size="sm" type="button">Attend briefing</button>
       </div>
       <div class="row">
         <span class="stack">
@@ -55,17 +47,14 @@
           <b class="small"> CTF helper </b>
           <span class="small muted"> Needs a briefing first </span>
         </span>
-        <button class="btn line sm">Attend briefing</button>
+        <button ui-button variant="line" size="sm" type="button">Attend briefing</button>
       </div>
     </div>
-  </div>
+  </ui-panel>
   <div class="grid">
-    <div class="panel">
-      <div class="ph">
-        <span> Shifts on Day 1 </span>
-        <span class="small muted" style="font-weight: 400"> signed up of needed </span>
-      </div>
-      <div class="tablewrap">
+    <ui-panel title="Shifts on Day 1">
+      <span panel-action class="small muted" style="font-weight: 400"> signed up of needed </span>
+      <div ui-table>
         <table>
           <tbody>
             <tr>
@@ -80,13 +69,11 @@
               <td>
                 <span class="row start" style="gap: 8px">
                   <span class="num"> 2 of 4 </span>
-                  <span class="track" style="width: 70px">
-                    <span class="fill" style="display: block; width: 50%"></span>
-                  </span>
+                  <ui-progress style="width: 70px" [value]="50" tone="ink" />
                 </span>
               </td>
               <td class="r">
-                <button class="btn sm">Sign up</button>
+                <button ui-button size="sm" type="button">Sign up</button>
               </td>
             </tr>
             <tr>
@@ -95,9 +82,7 @@
               <td>
                 <span class="row start" style="gap: 8px">
                   <span class="num"> 1 of 2 </span>
-                  <span class="track" style="width: 70px">
-                    <span class="fill" style="display: block; width: 50%"></span>
-                  </span>
+                  <ui-progress style="width: 70px" [value]="50" tone="ink" />
                 </span>
               </td>
               <td class="r">
@@ -110,9 +95,7 @@
               <td>
                 <span class="row start" style="gap: 8px">
                   <span class="num"> 4 of 4 </span>
-                  <span class="track" style="width: 70px">
-                    <span class="fill okf" style="display: block; width: 100%"></span>
-                  </span>
+                  <ui-progress style="width: 70px" [value]="100" tone="ok" />
                 </span>
               </td>
               <td class="r">
@@ -125,13 +108,11 @@
               <td>
                 <span class="row start" style="gap: 8px">
                   <span class="num"> 0 of 2 </span>
-                  <span class="track" style="width: 70px">
-                    <span class="fill" style="display: block; width: 0%"></span>
-                  </span>
+                  <ui-progress style="width: 70px" [value]="0" tone="ink" />
                 </span>
               </td>
               <td class="r">
-                <button class="btn sm">Sign up</button>
+                <button ui-button size="sm" type="button">Sign up</button>
               </td>
             </tr>
             <tr>
@@ -140,70 +121,59 @@
               <td>
                 <span class="row start" style="gap: 8px">
                   <span class="num"> 1 of 6 </span>
-                  <span class="track" style="width: 70px">
-                    <span class="fill" style="display: block; width: 16.666666666666664%"></span>
-                  </span>
+                  <ui-progress style="width: 70px" [value]="16.666666666666664" tone="ink" />
                 </span>
               </td>
               <td class="r">
-                <button class="btn sm">Sign up</button>
+                <button ui-button size="sm" type="button">Sign up</button>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-    </div>
-    <div class="panel">
-      <div class="ph">
-        <span> Attendance to confirm </span>
-        <span class="tag"> 14 </span>
-      </div>
+    </ui-panel>
+    <ui-panel title="Attendance to confirm">
+      <ui-tag panel-action tone="brand">14</ui-tag>
       <p class="small muted">
         You’re a shift lead here. Confirm who showed up; only confirmed hours count.
       </p>
-      <div class="list">
+      <div ui-list>
         <div class="row">
           <span class="small"> <b>Drita M.</b> · Registration desk, Day 1 morning </span>
-          <button class="btn sm">Confirm</button>
+          <button ui-button size="sm" type="button">Confirm</button>
         </div>
         <div class="row">
           <span class="small"> <b>Lirie B.</b> · Registration desk, Day 1 morning </span>
-          <button class="btn sm">Confirm</button>
+          <button ui-button size="sm" type="button">Confirm</button>
         </div>
         <div class="row">
           <span class="small"> <b>Endrit S.</b> · Stage and AV, Day 1 morning </span>
-          <button class="btn sm">Confirm</button>
+          <button ui-button size="sm" type="button">Confirm</button>
         </div>
         <div class="row">
           <span class="small"> <b>Arta K.</b> · Registration desk, Day 1 afternoon </span>
-          <button class="btn sm">Confirm</button>
+          <button ui-button size="sm" type="button">Confirm</button>
         </div>
         <div class="row">
           <span class="small"> <b>Drita M.</b> · Registration desk, Day 1 afternoon </span>
-          <button class="btn sm">Confirm</button>
+          <button ui-button size="sm" type="button">Confirm</button>
         </div>
         <div class="row">
           <span class="small"> <b>Lirie B.</b> · Registration desk, Day 1 afternoon </span>
-          <button class="btn sm">Confirm</button>
+          <button ui-button size="sm" type="button">Confirm</button>
         </div>
       </div>
-    </div>
+  </ui-panel>
   </div>
   <div class="grid">
-    <div class="panel">
-      <div class="ph">
-        <span> My shifts </span>
-      </div>
+    <ui-panel title="My shifts">
       <p class="small muted">No shifts yet. Pick one from the table.</p>
-    </div>
-    <div class="panel">
-      <div class="ph">
-        <span> Confirmed hours </span>
-      </div>
+    </ui-panel>
+    <ui-panel title="Confirmed hours">
       <p class="small muted">Nothing confirmed yet.</p>
       <p class="small muted">
         Each confirmed shift adds 3 points to the volunteer’s <a routerLink="/members">graph</a>.
       </p>
-    </div>
+    </ui-panel>
   </div>
-</div>
+</ui-layout>

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { APP_TILES } from '../ui/apps';
 
 // Sample data: points earned per day over the 365 days ending on Sunday 13 December 2026.
 const POINTS = [
@@ -26,6 +27,8 @@ const levelOf = (points: number) =>
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
+  protected readonly tiles = APP_TILES;
+
   protected readonly graph = POINTS.map((points, i) => {
     const day = new Date(LAST_DAY);
     day.setDate(LAST_DAY.getDate() - (POINTS.length - 1 - i));

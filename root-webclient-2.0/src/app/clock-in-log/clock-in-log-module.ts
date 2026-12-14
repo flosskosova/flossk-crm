@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { ClockInLog } from './clock-in-log';
 
 @NgModule({
   declarations: [ClockInLog],
-  imports: [CommonModule, ClockInLogRoutingModule],
+  imports: [UiModule, CommonModule, ClockInLogRoutingModule],
 })
 export class ClockInLogModule {}

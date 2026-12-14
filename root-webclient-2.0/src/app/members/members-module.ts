@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Members } from './members';
 
 @NgModule({
   declarations: [Members],
-  imports: [CommonModule, MembersRoutingModule],
+  imports: [UiModule, CommonModule, MembersRoutingModule],
 })
 export class MembersModule {}

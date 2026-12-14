@@ -1,3 +1,4 @@
+import { UiModule } from '../ui/ui-module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,6 +7,6 @@ import { Admin } from './admin';
 
 @NgModule({
   declarations: [Admin],
-  imports: [CommonModule, AdminRoutingModule],
+  imports: [UiModule, CommonModule, AdminRoutingModule],
 })
 export class AdminModule {}

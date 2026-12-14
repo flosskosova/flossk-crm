@@ -1,9 +1,8 @@
 <form class="panel loginbox" (ngSubmit)="submit()">
-  <div class="rule"></div>
+  <ui-rule />
   <h1>Log in</h1>
   <p class="small muted">One account for root, the wiki and the hub.</p>
-  <label class="f" for="em">
-    Email
+  <ui-field label="Email">
     <input
       #emailField
       id="em"
@@ -13,9 +12,8 @@
       [placeholder]="demo.email"
       [(ngModel)]="email"
     />
-  </label>
-  <label class="f" for="pw">
-    Password
+  </ui-field>
+  <ui-field label="Password">
     <input
       id="pw"
       name="password"
@@ -24,13 +22,13 @@
       [placeholder]="demo.password"
       [(ngModel)]="password"
     />
-  </label>
+  </ui-field>
   <p class="err" role="alert">{{ error() }}</p>
-  <button class="btn" type="submit" style="justify-content: center; padding: 9px">Log in</button>
-  <p class="hint">
+  <button ui-button [block]="true" type="submit">Log in</button>
+  <ui-callout>
     <b>This is a demo.</b> Only the demo account works: {{ demo.email }} with password
     {{ demo.password }}. Don’t type a real password here.
-    <button class="lk" type="button" (click)="fill()">Fill it in for me</button>
-  </p>
+    <button ui-button variant="link" type="button" (click)="fill()">Fill it in for me</button>
+  </ui-callout>
   <p class="small muted">New here? <a>Join as a Community member</a></p>
 </form>
