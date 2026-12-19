@@ -103,6 +103,16 @@ td.r,th.r{text-align:right}
 .kc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;cursor:grab;text-align:left}
 .kc.help{border-left-color:var(--brand)}.kc.dragging{opacity:.4}
 .kc:hover{border-color:var(--ink)}
+/* ng-hub-ui-board themed as the .board/.col/.kc design above; selectors need more weight than the component's emulated ones */
+hub-board.pboard{container-type:inline-size;padding-bottom:6px;--hub-board-container-color:var(--ink);--hub-board-container-bg:var(--card);--hub-board-border-color:var(--line);--hub-board-border-radius:var(--r-lg);--hub-board-columns-gap:14px;--hub-board-column-width:max(250px,calc((100cqw - 28px) / 3));--hub-board-column-min-height:320px;--hub-board-column-height:auto;--hub-board-column-bg:var(--band);--hub-board-column-border-color:transparent;--hub-board-column-cap-bg:var(--band);--hub-board-column-cap-padding-y:12px;--hub-board-column-cap-padding-x:12px;--hub-board-column-body-padding-y:12px;--hub-board-column-body-padding-x:12px;--hub-board-column-body-gap:10px;--hub-board-card-bg:var(--card);--hub-board-card-border-color:var(--line);--hub-board-card-border-radius:var(--r-md);--hub-board-card-padding-y:10px;--hub-board-card-padding-x:12px;--hub-board-accent:var(--ink);--hub-board-placeholder-bg:transparent;--hub-board-placeholder-border-color:var(--ink)}
+hub-board.pboard .hub-board__drop-list .hub-board__columns .hub-board__column-container{display:flex;height:auto}
+hub-board.pboard .hub-board__column-header{padding-bottom:0;display:flex;flex-direction:column;gap:2px}
+hub-board.pboard .hub-board__column-body--drag-over{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+hub-board.pboard .hub-board__card{border-left:4px solid var(--ink);text-align:left}
+hub-board.pboard .hub-board__card.help{border-left-color:var(--brand)}
+hub-board.pboard .hub-board__card:hover{border-color:var(--ink)}
+hub-board.pboard .hub-board__card-body{display:flex;flex-direction:column;gap:8px}
+hub-board.pboard ui-avatar-group{flex-shrink:0}
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:9vh 16px 16px;overflow:auto}
 .modal{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 .pal{max-width:600px;padding:10px;gap:4px}

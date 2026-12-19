@@ -1,4 +1,7 @@
-<ui-page-header title="Open projects" subtitle="Every project has a board, a wiki page and a channel on the hub.">
+<ui-page-header
+  title="Open projects"
+  subtitle="Every project has a board, a wiki page and a channel on the hub."
+>
   <div actions class="row start wrapx">
     <div ui-chip-group [value]="pillar()" (valueChange)="pillar.set($event)">
       <button ui-chip value="all">All pillars</button>
@@ -6,31 +9,66 @@
       <button ui-chip value="Education and skills">Education and skills</button>
       <button ui-chip value="Community">Community</button>
     </div>
-    <ui-checkbox [checked]="helpOnly()" (checkedChange)="helpOnly.set($event)">Looking for help</ui-checkbox>
+    <ui-checkbox [checked]="helpOnly()" (checkedChange)="helpOnly.set($event)"
+      >Looking for help</ui-checkbox
+    >
   </div>
 </ui-page-header>
-<ui-layout variant="g3">
-  @for (project of visible(); track project.name) {
-    <ui-panel>
-      <ui-eyebrow>{{ project.pillar }}</ui-eyebrow>
-      <h2><a routerLink="/projects" style="text-decoration: none">{{ project.name }}</a></h2>
-      <p class="small muted">{{ project.summary }}</p>
-      <ui-progress [value]="project.done" [max]="project.total" />
-      <div class="row">
-        <span class="small muted num">{{ project.done }} of {{ project.total }} tasks done</span>
-        <ui-tag>{{ project.help }}</ui-tag>
-      </div>
-      <div class="row">
-        <span class="row start" style="gap: 4px">
-          <ui-avatar-group [people]="project.people" [size]="24" />
-          <span class="small muted" style="margin-left: 4px">Lead: {{ project.lead }}</span>
-        </span>
-        @if (project.joined) {
-          <ui-tag tone="ok">Joined</ui-tag>
-        } @else {
-          <button ui-button size="sm" type="button" uiToast="Joined in this demo." uiToastTone="ok">Join</button>
-        }
-      </div>
-    </ui-panel>
-  }
-</ui-layout>
+<hub-board
+  class="pboard"
+  boardLabel="Projects by status"
+  dragBehavior="ghost"
+  [board]="board()"
+  [columnSortingDisabled]="true"
+  (onCardMoved)="moved($event)"
+>
+  <ng-template columnHeaderTpt let-column="column">
+    <div class="row">
+      <b class="small">{{ column.title }}</b>
+      <ui-tag tone="line" class="num">{{ column.cards.length }}</ui-tag>
+    </div>
+    <span class="small muted">{{ column.description }}</span>
+  </ng-template>
+  <ng-template cardTpt let-card="item">
+    @let project = card.data;
+    <ui-eyebrow>{{ project.pillar }}</ui-eyebrow>
+    <h3>{{ project.name }}</h3>
+    <p class="small muted">{{ project.summary }}</p>
+    <ui-progress
+      [value]="project.done"
+      [max]="project.total"
+      [tone]="project.done === project.total ? 'ok' : 'ink'"
+    />
+    <div class="row wrapx">
+      <span class="small muted num">{{ project.done }} of {{ project.total }} tasks done</span>
+      @if (project.help) {
+        <ui-tag>{{ project.help }} {{ project.help === 1 ? 'needs' : 'need' }} help</ui-tag>
+      }
+    </div>
+    <div class="row wrapx">
+      <span class="row start" style="gap: 4px">
+        <ui-avatar-group [people]="project.people" [size]="24" />
+        <span class="small muted" style="margin-left: 4px">Lead: {{ project.lead }}</span>
+      </span>
+      @if (project.joined) {
+        <ui-tag tone="ok">Joined</ui-tag>
+      } @else {
+        <!-- The board grabs a card on Enter or Space, so keep those keys for the button. -->
+        <button
+          ui-button
+          size="sm"
+          type="button"
+          uiToast="Joined in this demo."
+          uiToastTone="ok"
+          (keydown)="$event.stopPropagation()"
+        >
+          Join
+        </button>
+      }
+    </div>
+  </ng-template>
+</hub-board>
+<p class="small muted" style="margin-top: 12px">
+  Drag a project to change its status, or focus a card, press Space and use the arrow keys. A
+  project can move to Completed once every task is done.
+</p>
