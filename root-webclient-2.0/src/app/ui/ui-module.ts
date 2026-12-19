@@ -56,6 +56,7 @@ import {
   UiThemeToggle,
 } from './shell';
 import { UiCommandPalette, UiDrawer, UiModal, UiToastOutlet } from './overlays';
+import { UiSignature } from './signature';
 
 const UI = [
   UiButton,
@@ -71,6 +72,7 @@ const UI = [
   UiProgress,
   UiCheckbox,
   UiField,
+  UiSignature,
   UiCallout,
   UiChipGroup,
   UiChip,

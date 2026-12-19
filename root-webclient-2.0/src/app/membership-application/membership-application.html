@@ -1,0 +1,158 @@
+@if (sent()) {
+  <section class="panel applybox">
+    <ui-rule />
+    <h1>Application received</h1>
+    <p>Thanks, {{ fullName() }}. Your membership application has been submitted.</p>
+    <ui-callout><b>This is a demo.</b> Nothing was saved or sent.</ui-callout>
+    <div class="row start">
+      <a ui-button routerLink="/login">Back to log in</a>
+    </div>
+  </section>
+} @else {
+  <form #f="ngForm" class="panel applybox" (ngSubmit)="submit(f)">
+    <ui-rule />
+    <h1>Membership application</h1>
+    <p class="small muted">Apply to become a member of FLOSSK.</p>
+    <ui-callout><b>This is a demo.</b> Nothing you enter here is saved or sent.</ui-callout>
+
+    <div class="grid g2">
+      <ui-field label="First and last name" [error]="errorFor(f, 'fullName')">
+        <input
+          name="fullName"
+          type="text"
+          autocomplete="name"
+          required
+          pattern="^[a-zA-ZÀ-ÿ ,.'-]+$"
+          [(ngModel)]="fullName"
+        />
+      </ui-field>
+      <ui-field label="Address" [error]="errorFor(f, 'address')">
+        <input
+          name="address"
+          type="text"
+          autocomplete="street-address"
+          required
+          [(ngModel)]="address"
+        />
+      </ui-field>
+      <ui-field label="City" [error]="errorFor(f, 'city')">
+        <input
+          name="city"
+          type="text"
+          autocomplete="address-level2"
+          required
+          pattern="^[a-zA-ZÀ-ÿ\s]+$"
+          [(ngModel)]="city"
+        />
+      </ui-field>
+      <div class="f">
+        <label for="phone">Phone</label>
+        <span class="phone">
+          <select name="country" aria-label="Country calling code" [(ngModel)]="country">
+            @for (c of countries; track c.code) {
+              <option [value]="c.code">{{ c.name }} {{ c.dial }}</option>
+            }
+          </select>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel-national"
+            placeholder="44 123 456"
+            required
+            pattern="^[0-9 ]+$"
+            [(ngModel)]="phone"
+          />
+        </span>
+        @if (errorFor(f, 'phone'); as message) {
+          <span class="err" role="alert">{{ message }}</span>
+        }
+      </div>
+      <ui-field label="Email" [error]="errorFor(f, 'email')">
+        <input
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+          [(ngModel)]="email"
+        />
+      </ui-field>
+      <ui-field label="School or company" [error]="errorFor(f, 'schoolOrCompany')">
+        <input
+          name="schoolOrCompany"
+          type="text"
+          autocomplete="organization"
+          required
+          [(ngModel)]="schoolOrCompany"
+        />
+      </ui-field>
+      <ui-field label="Date of birth" [error]="errorFor(f, 'dateOfBirth')">
+        <input
+          name="dateOfBirth"
+          type="date"
+          autocomplete="bday"
+          required
+          [max]="today"
+          [(ngModel)]="dateOfBirth"
+          (ngModelChange)="clearSignatures()"
+        />
+      </ui-field>
+    </div>
+
+    <ui-field label="Statement" [error]="errorFor(f, 'statement')">
+      <span class="note">Why would you like to be a member of FLOSSK?</span>
+      <textarea name="statement" rows="5" required [(ngModel)]="statement"></textarea>
+    </ui-field>
+
+    <div class="grid g2">
+      <div class="f" role="group" aria-labelledby="applicant-signature">
+        <span id="applicant-signature">Applicant signature</span>
+        <ui-signature
+          name="applicantSignature"
+          label="Applicant signature pad"
+          required
+          [disabled]="!dateOfBirth() || needsGuardian()"
+          [(ngModel)]="applicantSignature"
+        />
+        @if (!dateOfBirth()) {
+          <span class="note">Fill in your date of birth first.</span>
+        } @else if (needsGuardian()) {
+          <span class="note">
+            Applicants under {{ guardianAge }} need a parent or guardian to sign instead.
+          </span>
+        }
+        @if (errorFor(f, 'applicantSignature'); as message) {
+          <span class="err" role="alert">{{ message }}</span>
+        }
+      </div>
+      <div class="f" role="group" aria-labelledby="guardian-signature">
+        <span id="guardian-signature">
+          Parent or guardian signature
+          <span class="note">(required under {{ guardianAge }})</span>
+        </span>
+        <ui-signature
+          name="guardianSignature"
+          label="Parent or guardian signature pad"
+          required
+          [disabled]="!dateOfBirth() || !needsGuardian()"
+          [(ngModel)]="guardianSignature"
+        />
+        @if (!dateOfBirth()) {
+          <span class="note">Fill in your date of birth first.</span>
+        } @else if (!needsGuardian()) {
+          <span class="note">Not needed for applicants {{ guardianAge }} or older.</span>
+        }
+        @if (errorFor(f, 'guardianSignature'); as message) {
+          <span class="err" role="alert">{{ message }}</span>
+        }
+      </div>
+    </div>
+
+    <p class="err" role="alert">{{ error() }}</p>
+    <div class="row wrapx">
+      <p class="small muted">Already a member? <a routerLink="/login">Log in</a></p>
+      <button ui-button size="lg" type="submit">Submit application</button>
+    </div>
+  </form>
+}

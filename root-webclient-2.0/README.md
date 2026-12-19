@@ -62,7 +62,7 @@ Theme colors live in [`src/styles/tokens.css`](src/styles/tokens.css). Component
 | Area | Selectors |
 |---|---|
 | Actions | `button[ui-button]`, `a[ui-button]`, `button[ui-icon-button]`, `[uiToast]` |
-| Primitives | `ui-icon`, `ui-tag`, `ui-tier`, `ui-avatar`, `ui-avatar-group`, `ui-status-dot`, `ui-progress`, `ui-checkbox`, `ui-field`, `ui-callout`, `ui-rule`, `ui-eyebrow` |
+| Primitives | `ui-icon`, `ui-tag`, `ui-tier`, `ui-avatar`, `ui-avatar-group`, `ui-status-dot`, `ui-progress`, `ui-checkbox`, `ui-signature`, `ui-field`, `ui-callout`, `ui-rule`, `ui-eyebrow` |
 | Controls | `[ui-chip-group]` / `button[ui-chip]`, `[ui-segmented]` / `button[ui-segment]`, `[ui-tabs]` / `button[ui-tab]`, `[ui-table]`, `[ui-list]` |
 | Composites | `ui-page-header`, `ui-panel`, `ui-layout`, `a[ui-app-tile]`, `a[ui-member-card]`, `ui-stat`, `p[ui-feed-item]` |
 | Shell | `ui-announcement-bar`, `ui-navbar`, `ui-breadcrumb`, `ui-search-button`, `ui-status-pill`, `ui-popover`, `ui-app-launcher`, `ui-notifications-menu`, `ui-account-menu`, `ui-sidebar` |

@@ -1,7 +1,7 @@
 <ui-page-header title="Mirë se erdhe, Valmir">
   <div actions class="row start">
     <ui-tier [tier]="3">Board · Admin</ui-tier>
-    <a ui-button variant="line" size="sm" routerLink="/members">Your profile</a>
+    <a ui-button variant="line" size="sm" routerLink="/profile">Your profile</a>
   </div>
 </ui-page-header>
 <ui-layout variant="home">
@@ -50,7 +50,7 @@
   </div>
   <div class="grid">
     <ui-panel title="Your contributions">
-      <a panel-action routerLink="/members"> See all </a>
+      <a panel-action routerLink="/profile"> See all </a>
       <div class="graph" role="img" aria-label="Contribution graph, last 12 months, 176 points">
         @for (cell of graph; track $index) {
           <i [class]="'l' + cell.level" [class.now]="$last" [title]="cell.title"></i>

@@ -1,0 +1,181 @@
+<ui-layout variant="side">
+  <div class="grid">
+    <ui-panel class="pcard">
+      <ui-avatar [initials]="user.initials" [size]="84" />
+      <div class="stack" style="gap: 6px">
+        <h1>{{ user.name }}</h1>
+        <span
+          ><ui-tier [tier]="user.tier">{{ user.tierLabel }}</ui-tier></span
+        >
+        <span class="small">{{ user.role }}</span>
+        <span class="small muted">&#64;{{ user.handle }}</span>
+      </div>
+      <p class="small">{{ user.bio }}</p>
+      <div class="chips">
+        @for (skill of user.skills; track skill) {
+          <ui-tag tone="line">{{ skill }}</ui-tag>
+        }
+      </div>
+    </ui-panel>
+    <ui-panel title="Contact details">
+      <div ui-list class="small">
+        <div class="row kv">
+          <span class="muted">Email</span>
+          <a [href]="'mailto:' + user.email">{{ user.email }}</a>
+        </div>
+        <div class="row kv">
+          <span class="muted">Phone</span>
+          <a class="num" [href]="'tel:' + user.phone.replaceAll(' ', '')">{{ user.phone }}</a>
+        </div>
+        <div class="row kv">
+          <span class="muted">Location</span>
+          <span>{{ user.location }}</span>
+        </div>
+        <div class="row kv">
+          <span class="muted">Website</span>
+          <a [href]="user.website" target="_blank" rel="noopener">flossk.org</a>
+        </div>
+        <div class="row kv">
+          <span class="muted">Member since</span>
+          <span>{{ user.memberSince | date: 'MMMM y' }}</span>
+        </div>
+      </div>
+    </ui-panel>
+    <ui-panel title="Linked accounts">
+      <div ui-list class="small">
+        @for (account of accounts; track account.name) {
+          <div class="row">
+            <span>{{ account.name }}</span>
+            <ui-tag [tone]="account.linked ? 'ok' : 'line'">{{ account.status }}</ui-tag>
+          </div>
+        }
+      </div>
+    </ui-panel>
+    <ui-panel title="Privacy">
+      <ui-checkbox [(checked)]="wikiGraph">Show my graph on my wiki user page</ui-checkbox>
+      <ui-checkbox [(checked)]="showName">Show my name when I’m at the Hackerspace</ui-checkbox>
+    </ui-panel>
+    <ui-panel title="My Hackerspace visits">
+      <span panel-action class="small muted num" style="font-weight: 400"
+        >{{ visitHours }} h this week</span
+      >
+      <div ui-list class="small">
+        @for (visit of visits; track visit.date) {
+          <div class="row num">
+            <span>{{ visit.date | date: 'd MMM' }}</span>
+            <span class="muted">{{ visit.in }} to {{ visit.out }}</span>
+          </div>
+        }
+      </div>
+      <p class="small muted">Only you and people with the Clock-in log see this.</p>
+    </ui-panel>
+  </div>
+  <div class="grid">
+    <ui-panel title="Contributions in the last 12 months">
+      <div ui-chip-group [value]="source()" (valueChange)="setSource($event)">
+        <button ui-chip value="All">All</button>
+        @for (name of sources; track name) {
+          <button ui-chip [value]="name">
+            {{ name }}
+            @if (counts[name]) {
+              · {{ counts[name] }}
+            }
+          </button>
+        }
+      </div>
+      <div
+        class="graph"
+        role="img"
+        [attr.aria-label]="'Contribution graph, last 12 months, ' + total() + ' points'"
+      >
+        @for (day of days(); track day.key) {
+          <i
+            data-act="day"
+            [class]="'l' + day.level"
+            [class.now]="$last"
+            [class.sel]="day.key === selected()"
+            [title]="day.title"
+            (click)="pick(day)"
+          ></i>
+        }
+      </div>
+      <div class="row wrapx">
+        <span class="small muted num">
+          {{ total() }} points
+          @if (source() !== 'All') {
+            from {{ source() }}
+          }
+          · click a day to see what it holds
+        </span>
+        <div class="legend">
+          Less
+          <i style="background: var(--g0)"></i>
+          <i style="background: var(--g1)"></i>
+          <i style="background: var(--g2)"></i>
+          <i style="background: var(--g3)"></i>
+          <i style="background: var(--g4)"></i>
+          More
+        </div>
+      </div>
+      @if (selectedDay(); as day) {
+        <div class="hint" aria-live="polite">
+          <b>{{ day.date | date: 'EEEE d MMMM' }}</b>
+          @for (entry of day.entries; track $index) {
+            <div class="row" style="margin-top: 4px">
+              <span>{{ entry.text }}</span>
+              <span class="muted num">{{ entry.source }} · +{{ entry.points }}</span>
+            </div>
+          } @empty {
+            <p class="muted">Nothing recorded that day.</p>
+          }
+        </div>
+      }
+    </ui-panel>
+    <ui-panel title="My projects">
+      <a panel-action routerLink="/projects">All projects</a>
+      <div ui-list>
+        @for (project of projects; track project.name) {
+          <div class="stack" style="gap: 6px">
+            <div class="row">
+              <a class="stack" style="text-decoration: none" routerLink="/projects">
+                <b class="small">{{ project.name }}</b>
+                <span class="small muted">{{ project.pillar }}</span>
+              </a>
+              <ui-tag tone="line">{{ project.role }}</ui-tag>
+            </div>
+            <ui-progress [value]="project.done" [max]="project.total" />
+            <span class="small muted num"
+              >{{ project.done }} of {{ project.total }} tasks done</span
+            >
+          </div>
+        }
+      </div>
+    </ui-panel>
+    <ui-panel title="Recent contributions">
+      <div ui-table>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Contribution</th>
+              <th>Source</th>
+              <th uiAlign="right">Points</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of recent; track $index) {
+              <tr>
+                <td class="num" style="white-space: nowrap">{{ entry.date | date: 'd MMM' }}</td>
+                <td>{{ entry.text }}</td>
+                <td>{{ entry.source }}</td>
+                <td uiAlign="right" class="num">{{ entry.points }}</td>
+                <td><ui-tag tone="ok">Confirmed</ui-tag></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </ui-panel>
+  </div>
+</ui-layout>

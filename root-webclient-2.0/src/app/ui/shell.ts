@@ -285,7 +285,7 @@ export class UiNotificationsMenu {
         <span class="small muted">Board · Admin</span>
       </span>
     </div>
-    <a ui-menu-item routerLink="/members">Profile and contributions</a>
+    <a ui-menu-item routerLink="/profile">Profile and contributions</a>
     <hr />
     <p class="eyebrow" style="padding: 4px 8px">Theme</p>
     <div style="padding: 4px 8px"><ui-theme-toggle /></div>
