@@ -47,8 +47,15 @@ export const LINKED_ACCOUNTS = [
 ] as const;
 
 export const PROJECTS = [
-  { name: 'root.flossk.org', pillar: 'Community', done: 2, total: 8, role: 'Lead' },
-  { name: 'SFK 2027', pillar: 'Community', done: 0, total: 5, role: 'Lead' },
+  {
+    id: 'root-flossk-org',
+    name: 'root.flossk.org',
+    pillar: 'Community',
+    done: 2,
+    total: 8,
+    role: 'Lead',
+  },
+  { id: 'sfk-2027', name: 'SFK 2027', pillar: 'Community', done: 0, total: 5, role: 'Lead' },
 ] as const;
 
 export const VISITS = [

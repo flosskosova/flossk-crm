@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-wiki',
@@ -6,7 +7,6 @@ import { Component, signal } from '@angular/core';
   templateUrl: './wiki.html',
 })
 export class Wiki {
-  protected readonly page = signal('Main Page');
   protected readonly pages = [
     'Main Page',
     'Prishtina Hackerspace',
@@ -16,4 +16,9 @@ export class Wiki {
     'OpenStreetMap Kosovo',
   ];
   protected readonly users = ['Valmir Mustafa', 'Arta K.', 'Endrit S.', 'Drita M.', 'Blerim H.'];
+  // Project boards link to their page with ?page=.
+  private readonly linked = inject(ActivatedRoute).snapshot.queryParamMap.get('page');
+  protected readonly page = signal(
+    this.linked && this.pages.includes(this.linked) ? this.linked : 'Main Page',
+  );
 }

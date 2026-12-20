@@ -1,0 +1,140 @@
+@if (project(); as project) {
+  @let stats = store.stats(project);
+  @let member = store.isMember(project);
+  <div class="phead">
+    <div>
+      <ui-eyebrow>{{ project.pillar }}</ui-eyebrow>
+      <h1>{{ project.name }}</h1>
+      <p class="muted">
+        {{ project.summary }} Lead: <a routerLink="/members">{{ store.name(project.lead) }}</a>.
+      </p>
+      <p class="small muted num">
+        {{ stats.done }} of {{ stats.total }} tasks done
+        @if (stats.help) {
+          · {{ stats.help }} {{ stats.help === 1 ? 'needs' : 'need' }} help
+        }
+      </p>
+    </div>
+    <div class="row start wrapx">
+      <span
+        class="row start"
+        style="gap: 4px"
+        role="img"
+        [attr.aria-label]="'Members: ' + memberNames(project)"
+      >
+        @for (person of project.members; track person) {
+          <ui-avatar [initials]="person" [size]="30" [attr.title]="store.name(person)" />
+        }
+      </span>
+      <a ui-button variant="line" routerLink="/wiki" [queryParams]="{ page: project.wiki }"
+        >Wiki page</a
+      >
+      <a ui-button variant="line" routerLink="/chat" [queryParams]="{ channel: project.chat }"
+        >Channel ~{{ project.chat }}</a
+      >
+      @if (member) {
+        <button ui-button type="button" (click)="openAddTask()">Add task</button>
+      } @else {
+        <button ui-button type="button" (click)="join(project)">Join project</button>
+      }
+    </div>
+  </div>
+  <hub-board
+    class="pboard"
+    [boardLabel]="project.name + ' tasks'"
+    dragBehavior="ghost"
+    [board]="board()"
+    [columnSortingDisabled]="true"
+    (onCardMoved)="moved($event)"
+  >
+    <ng-template columnHeaderTpt let-column="column">
+      <div class="row">
+        <b class="small">{{ column.title }}</b>
+        <ui-tag tone="line" class="num">{{ column.cards.length }}</ui-tag>
+      </div>
+      <span class="small muted">{{ column.description }}</span>
+    </ng-template>
+    <ng-template cardTpt let-card="item">
+      @let item = card.data;
+      <span [attr.data-task]="item.id">{{ item.title }}</span>
+      @if (item.description) {
+        <p class="small muted">{{ item.description }}</p>
+      }
+      <span class="row wrapx">
+        <span class="row start small muted" style="gap: 6px">
+          @if (item.assignee) {
+            <ui-avatar [initials]="item.assignee" [size]="20" />
+            {{ store.name(item.assignee) }}
+          } @else {
+            Unassigned
+          }
+        </span>
+        <span class="row start" style="gap: 6px">
+          @if (item.help && item.status !== 'done') {
+            <ui-tag>Help wanted</ui-tag>
+          }
+          <ui-tag tone="line" class="num"
+            >{{ item.points }} {{ item.points === 1 ? 'pt' : 'pts' }}</ui-tag
+          >
+        </span>
+      </span>
+      @if (item.status !== 'done') {
+        <span class="row start">
+          <!-- The board grabs a card on Enter or Space, so keep those keys for the button. -->
+          <button
+            ui-button
+            variant="line"
+            size="sm"
+            type="button"
+            (click)="advance(project, item)"
+            (keydown)="$event.stopPropagation()"
+          >
+            {{ action(item) }}
+          </button>
+        </span>
+      }
+    </ng-template>
+  </hub-board>
+  <p class="small muted" style="margin-top: 12px">
+    @if (member) {
+      Drag cards between columns, or focus a card, press Space and use the arrow keys. Starting a
+      task nobody has taken assigns it to you.
+    } @else {
+      Join the project to move its cards and take tasks.
+    }
+  </p>
+
+  <ui-modal id="add-task" title="Add task">
+    <form style="display: contents" novalidate (submit)="$event.preventDefault(); addTask(project)">
+      <ui-field label="Task" [error]="titleError()">
+        <input
+          type="text"
+          autocomplete="off"
+          maxlength="80"
+          [value]="newTitle()"
+          (input)="newTitle.set($any($event.target).value)"
+        />
+      </ui-field>
+      <ui-field label="Points">
+        <select [value]="newPoints()" (change)="newPoints.set(+$any($event.target).value)">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="5">5</option>
+        </select>
+      </ui-field>
+      <ui-checkbox [checked]="newHelp()" (checkedChange)="newHelp.set($event)"
+        >Looking for help</ui-checkbox
+      >
+      <p class="small muted">New tasks start in Planning, with nobody on them yet.</p>
+      <div class="row start">
+        <button ui-button type="submit">Add task</button>
+        <button ui-button variant="line" type="button" (click)="modals.close()">Cancel</button>
+      </div>
+    </form>
+  </ui-modal>
+} @else {
+  <ui-page-header title="Project not found" subtitle="There is no project at this address.">
+    <a actions ui-button variant="line" routerLink="/projects">All projects</a>
+  </ui-page-header>
+}

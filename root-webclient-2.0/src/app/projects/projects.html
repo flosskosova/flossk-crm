@@ -31,35 +31,44 @@
   </ng-template>
   <ng-template cardTpt let-card="item">
     @let project = card.data;
+    @let stats = store.stats(project);
     <ui-eyebrow>{{ project.pillar }}</ui-eyebrow>
-    <h3>{{ project.name }}</h3>
+    <h3>
+      <!-- The board grabs a card on Enter or Space, so keep those keys for the link. -->
+      <a
+        [routerLink]="['/projects', project.id]"
+        draggable="false"
+        (keydown)="$event.stopPropagation()"
+        >{{ project.name }}</a
+      >
+    </h3>
     <p class="small muted">{{ project.summary }}</p>
     <ui-progress
-      [value]="project.done"
-      [max]="project.total"
-      [tone]="project.done === project.total ? 'ok' : 'ink'"
+      [value]="stats.done"
+      [max]="stats.total"
+      [tone]="stats.done === stats.total ? 'ok' : 'ink'"
     />
     <div class="row wrapx">
-      <span class="small muted num">{{ project.done }} of {{ project.total }} tasks done</span>
-      @if (project.help) {
-        <ui-tag>{{ project.help }} {{ project.help === 1 ? 'needs' : 'need' }} help</ui-tag>
+      <span class="small muted num">{{ stats.done }} of {{ stats.total }} tasks done</span>
+      @if (stats.help) {
+        <ui-tag>{{ stats.help }} {{ stats.help === 1 ? 'needs' : 'need' }} help</ui-tag>
       }
     </div>
     <div class="row wrapx">
       <span class="row start" style="gap: 4px">
-        <ui-avatar-group [people]="project.people" [size]="24" />
-        <span class="small muted" style="margin-left: 4px">Lead: {{ project.lead }}</span>
+        <ui-avatar-group [people]="project.members" [size]="24" />
+        <span class="small muted" style="margin-left: 4px"
+          >Lead: {{ store.name(project.lead) }}</span
+        >
       </span>
-      @if (project.joined) {
+      @if (store.isMember(project)) {
         <ui-tag tone="ok">Joined</ui-tag>
       } @else {
-        <!-- The board grabs a card on Enter or Space, so keep those keys for the button. -->
         <button
           ui-button
           size="sm"
           type="button"
-          uiToast="Joined in this demo."
-          uiToastTone="ok"
+          (click)="join(project)"
           (keydown)="$event.stopPropagation()"
         >
           Join
@@ -69,6 +78,6 @@
   </ng-template>
 </hub-board>
 <p class="small muted" style="margin-top: 12px">
-  Drag a project to change its status, or focus a card, press Space and use the arrow keys. A
-  project can move to Completed once every task is done.
+  Open a project to see its task board. Drag a project to change its status, or focus a card, press
+  Space and use the arrow keys. A project can move to Completed once every task is done.
 </p>

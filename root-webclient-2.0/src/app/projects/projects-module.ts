@@ -5,9 +5,10 @@ import { HubBoardModule } from 'ng-hub-ui-board';
 
 import { ProjectsRoutingModule } from './projects-routing-module';
 import { Projects } from './projects';
+import { ProjectBoard } from './project-board';
 
 @NgModule({
-  declarations: [Projects],
+  declarations: [Projects, ProjectBoard],
   imports: [UiModule, CommonModule, HubBoardModule, ProjectsRoutingModule],
 })
 export class ProjectsModule {}

@@ -137,7 +137,11 @@
         @for (project of projects; track project.name) {
           <div class="stack" style="gap: 6px">
             <div class="row">
-              <a class="stack" style="text-decoration: none" routerLink="/projects">
+              <a
+                class="stack"
+                style="text-decoration: none"
+                [routerLink]="['/projects', project.id]"
+              >
                 <b class="small">{{ project.name }}</b>
                 <span class="small muted">{{ project.pillar }}</span>
               </a>

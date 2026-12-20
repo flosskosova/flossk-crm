@@ -1,36 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Board, BoardCard, BoardColumn, CardDragDropEvent } from 'ng-hub-ui-board';
 import { ToastService } from '../ui/overlays';
-
-type Status = 'upcoming' | 'in-progress' | 'completed';
-
-interface Project {
-  pillar: string;
-  name: string;
-  summary: string;
-  done: number;
-  total: number;
-  help: number;
-  people: string[];
-  lead: string;
-  joined: boolean;
-  status: Status;
-}
-
-const isComplete = (project?: Project) => !!project && project.done === project.total;
-
-const COLUMNS: Omit<BoardColumn<Project>, 'cards'>[] = [
-  { title: 'Upcoming', description: 'Planned, not started yet', data: 'upcoming' },
-  { title: 'In progress', description: 'Tasks under way', data: 'in-progress' },
-  {
-    title: 'Completed',
-    description: 'Every task done',
-    data: 'completed',
-    // At runtime the board passes the dragged BoardCard here, not the card's data as the type suggests.
-    predicate: (item) =>
-      isComplete((item?.data as unknown as BoardCard<Project> | undefined)?.data),
-  },
-];
+import { Project } from './projects-data';
+import { ProjectsStore } from './projects-store';
 
 @Component({
   selector: 'app-projects',
@@ -38,111 +10,41 @@ const COLUMNS: Omit<BoardColumn<Project>, 'cards'>[] = [
   templateUrl: './projects.html',
 })
 export class Projects {
+  protected readonly store = inject(ProjectsStore);
   private readonly toast = inject(ToastService);
   protected readonly pillar = signal('all');
   protected readonly helpOnly = signal(false);
-  private readonly projects: Project[] = [
+  private readonly columns: Omit<BoardColumn<Project>, 'cards'>[] = [
+    { title: 'Upcoming', description: 'Planned, not started yet', data: 'upcoming' },
+    { title: 'In progress', description: 'Tasks under way', data: 'in-progress' },
     {
-      pillar: 'Community',
-      name: 'SFK 2027',
-      summary: 'Software Freedom Kosova, planned for June 2027.',
-      done: 0,
-      total: 5,
-      help: 2,
-      people: ['VM', 'DM', 'LB'],
-      lead: 'Valmir Mustafa',
-      joined: true,
-      status: 'upcoming',
-    },
-    {
-      pillar: 'Advocacy',
-      name: 'BSides Prishtina',
-      summary: 'Security community conference in May.',
-      done: 0,
-      total: 2,
-      help: 1,
-      people: ['ES'],
-      lead: 'Endrit S.',
-      joined: false,
-      status: 'upcoming',
-    },
-    {
-      pillar: 'Community',
-      name: 'root.flossk.org',
-      summary: 'One account and one home for every FLOSSK system.',
-      done: 2,
-      total: 8,
-      help: 2,
-      people: ['VM', 'BH', 'ES'],
-      lead: 'Valmir Mustafa',
-      joined: true,
-      status: 'in-progress',
-    },
-    {
-      pillar: 'Education and skills',
-      name: 'Kompjutera për Krejt',
-      summary: 'Bridging the digital gap.',
-      done: 1,
-      total: 3,
-      help: 1,
-      people: ['DM', 'ES'],
-      lead: 'Drita M.',
-      joined: false,
-      status: 'in-progress',
-    },
-    {
-      pillar: 'Education and skills',
-      name: 'OpenStreetMap mapathons',
-      summary: 'Mapping Kosovo with the OSM Kosovo group.',
-      done: 1,
-      total: 3,
-      help: 1,
-      people: ['AK', 'LB'],
-      lead: 'Arta K.',
-      joined: false,
-      status: 'in-progress',
-    },
-    {
-      pillar: 'Education and skills',
-      name: 'FOSS Young Makers Lab',
-      summary: 'Arduino for children at the Hackerspace.',
-      done: 1,
-      total: 2,
-      help: 1,
-      people: ['AK', 'DM'],
-      lead: 'Arta K.',
-      joined: false,
-      status: 'in-progress',
-    },
-    {
-      pillar: 'Community',
-      name: 'SFK 2026',
-      summary: 'Software Freedom Kosova, held in June 2026.',
-      done: 6,
-      total: 6,
-      help: 0,
-      people: ['VM', 'DM', 'LB'],
-      lead: 'Valmir Mustafa',
-      joined: true,
-      status: 'completed',
+      title: 'Completed',
+      description: 'Every task done',
+      data: 'completed',
+      // At runtime the board passes the dragged BoardCard here, not the card's data as the type suggests.
+      predicate: (item) => {
+        const project = (item?.data as unknown as BoardCard<Project> | undefined)?.data;
+        if (!project) {
+          return false;
+        }
+        const { done, total } = this.store.stats(project);
+        return done === total;
+      },
     },
   ];
-  // Built once so the board can track cards by identity. Moves reorder this list in place: the board has already
-  // moved the card itself, and rebuilding the board would drop keyboard focus.
-  private readonly cards: BoardCard<Project>[] = this.projects.map((project) => ({
-    title: project.name,
-    data: project,
-    classlist: project.help ? ['help'] : [],
-  }));
+  // One card per project for the whole visit, so the board can track cards by identity and keep keyboard focus.
+  private readonly cards = new Map<Project, BoardCard<Project>>();
   protected readonly board = computed<Board<Project>>(() => {
-    const visible = this.cards.filter(({ data: project }) => {
-      const pillarOk = this.pillar() === 'all' || project!.pillar === this.pillar();
-      const helpOk = !this.helpOnly() || project!.help > 0;
-      return pillarOk && helpOk;
-    });
+    const visible = this.store
+      .all()
+      .filter((project) => {
+        const pillarOk = this.pillar() === 'all' || project.pillar === this.pillar();
+        return pillarOk && (!this.helpOnly() || this.store.stats(project).help > 0);
+      })
+      .map((project) => this.card(project));
     return {
       title: 'Open projects',
-      columns: COLUMNS.map((column) => ({
+      columns: this.columns.map((column) => ({
         ...column,
         cards: visible.filter((card) => card.data!.status === column.data),
       })),
@@ -155,14 +57,26 @@ export class Projects {
     previousContainer,
     currentIndex,
   }: CardDragDropEvent<Project>) {
-    const card = item.data;
-    const project = card.data!;
-    const next = container.data.cards[currentIndex + 1];
-    this.cards.splice(this.cards.indexOf(card), 1);
-    this.cards.splice(next ? this.cards.indexOf(next) : this.cards.length, 0, card);
+    const project = item.data.data!;
+    const next = container.data.cards[currentIndex + 1]?.data ?? null;
+    this.store.moveProject(project, container.data.data, next);
     if (container.data !== previousContainer.data) {
-      project.status = container.data.data;
       this.toast.show(`${project.name} moved to ${container.data.title}.`, 'ok');
     }
+  }
+
+  protected join(project: Project) {
+    this.store.join(project);
+    this.toast.show(`Joined ${project.name}. You can now work on its board.`, 'ok');
+  }
+
+  private card(project: Project): BoardCard<Project> {
+    let card = this.cards.get(project);
+    if (!card) {
+      card = { title: project.name, data: project };
+      this.cards.set(project, card);
+    }
+    card.classlist = this.store.stats(project).help ? ['help'] : [];
+    return card;
   }
 }
