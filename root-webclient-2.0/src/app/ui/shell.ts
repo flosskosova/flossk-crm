@@ -279,10 +279,15 @@ export class UiNotificationsMenu {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="row start" style="padding: 6px 8px">
-      <ui-avatar initials="VM" [size]="36" />
+      <ui-avatar [initials]="auth.initials()" [size]="36" />
       <span class="stack">
-        <b>Valmir Mustafa</b>
-        <span class="small muted">Board · Admin</span>
+        <b>{{ auth.displayName() }}</b>
+        @if (auth.roleLabel()) {
+          <span class="small muted">{{ auth.roleLabel() }}</span>
+        }
+        @if (auth.user(); as user) {
+          <span class="small muted">{{ user.email }}</span>
+        }
       </span>
     </div>
     <a ui-menu-item routerLink="/profile">Profile and contributions</a>
@@ -305,11 +310,11 @@ export class UiNotificationsMenu {
   `,
 })
 export class UiAccountMenu {
-  private readonly auth = inject(Auth);
+  protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
   protected readonly people = [
-    { initials: 'VM', name: 'Valmir Mustafa (you)', role: 'Board · Admin' },
+    { initials: 'VM', name: 'Valmir Mustafa', role: 'Board · Admin' },
     { initials: 'AK', name: 'Arta K.', role: 'Board' },
     { initials: 'ES', name: 'Endrit S.', role: 'Full Member' },
     { initials: 'DM', name: 'Drita M.', role: 'Full Member' },
@@ -320,7 +325,7 @@ export class UiAccountMenu {
   ];
 
   viewAs(name: string) {
-    this.toast.show(`Demo only: still signed in as Valmir Mustafa, not ${name}.`, 'info');
+    this.toast.show(`Demo only: still signed in as ${this.auth.displayName()}, not ${name}.`, 'info');
   }
 
   logout() {

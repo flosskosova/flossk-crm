@@ -25,7 +25,8 @@ h3{font-size:15px}
 kbd{font-family:inherit;font-size:11px;border:1px solid var(--bar-line);border-radius:4px;padding:0 5px}
 .iconbtn{position:relative;display:grid;place-items:center;width:34px;height:34px;background:transparent;border:1px solid var(--bar-line);color:var(--bar-muted);border-radius:8px}
 .badge{position:absolute;top:-6px;right:-6px;background:var(--brand);color:var(--on-brand);font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
-.avbtn{background:none;border:0;padding:0;border-radius:50%}
+.avbtn{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0;border-radius:20px;color:var(--bar-ink);font:inherit;font-size:14px;cursor:pointer}
+.avname{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--bar-line);color:var(--bar-ink);text-decoration:none;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--offline);display:inline-block;flex:none}
 .dot.on{background:var(--online);box-shadow:0 0 0 3px var(--online-glow)}
@@ -44,7 +45,7 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--bar-line);border-r
 .side{grid-template-columns:300px minmax(0,1fr)}
 .trio{grid-template-columns:270px minmax(0,1fr) 300px}
 @media (max-width:1040px){.home,.trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home>:first-child,.trio>:nth-child(2){grid-column:1/-1}}
-@media (max-width:760px){.home,.trio,.side,.g2,.g3{grid-template-columns:minmax(0,1fr)}.crumbs,.barbtn span,.barbtn kbd,.status .st-t{display:none}.bar{padding:10px 14px}.wrap{padding:18px 16px 90px}h1{font-size:25px}}
+@media (max-width:760px){.home,.trio,.side,.g2,.g3{grid-template-columns:minmax(0,1fr)}.crumbs,.barbtn span,.barbtn kbd,.status .st-t,.avname{display:none}.bar{padding:10px 14px}.wrap{padding:18px 16px 90px}h1{font-size:25px}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .ph{font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ph a,.ph .lk{font-weight:400;color:var(--muted);font-size:13px}

@@ -30,7 +30,8 @@
       </div>
       <div ui-popover>
         <button class="avbtn" uiPopoverTrigger type="button" aria-label="Account menu">
-          <ui-avatar initials="VM" [size]="34" />
+          <ui-avatar [initials]="auth.initials()" [size]="34" />
+          <span class="avname">{{ auth.displayName() }}</span>
         </button>
         <div uiPopoverPanel>
           <ui-account-menu />

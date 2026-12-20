@@ -1,5 +1,3 @@
-import { DEMO_ACCOUNT } from '../auth/auth';
-
 // Sample data for the signed-in demo account, taken from root.flossk.org demo 2.0.html.
 
 export type Source = 'Projects' | 'GitHub' | 'Wiki' | 'Meetings' | 'Volunteers' | 'Pub' | 'Logged';
@@ -33,7 +31,7 @@ export const PROFILE = {
   role: 'Board President',
   bio: 'Board President of FLOSSK. Leads root.flossk.org, one account and one home for every FLOSSK system, and the organising of SFK 2027.',
   skills: ['Events', 'Partnerships', 'Fundraising'],
-  email: DEMO_ACCOUNT.email,
+  email: 'valmir.mustafa@flossk.org',
   phone: '+383 44 123 456',
   location: 'Prishtina, Kosovo',
   website: 'https://flossk.org',

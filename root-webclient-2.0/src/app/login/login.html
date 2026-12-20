@@ -9,7 +9,7 @@
       name="email"
       type="email"
       autocomplete="username"
-      [placeholder]="demo.email"
+      placeholder="you@flossk.org"
       [(ngModel)]="email"
     />
   </ui-field>
@@ -18,17 +18,11 @@
       id="pw"
       name="password"
       type="password"
-      autocomplete="off"
-      [placeholder]="demo.password"
+      autocomplete="current-password"
       [(ngModel)]="password"
     />
   </ui-field>
   <p class="err" role="alert">{{ error() }}</p>
-  <button ui-button [block]="true" type="submit">Log in</button>
-  <ui-callout>
-    <b>This is a demo.</b> Only the demo account works: {{ demo.email }} with password
-    {{ demo.password }}. Don’t type a real password here.
-    <button ui-button variant="link" type="button" (click)="fill()">Fill it in for me</button>
-  </ui-callout>
+  <button ui-button [block]="true" type="submit" [disabled]="submitting()">Log in</button>
   <p class="small muted">New here? <a routerLink="/apply">Join as a Community member</a></p>
 </form>
